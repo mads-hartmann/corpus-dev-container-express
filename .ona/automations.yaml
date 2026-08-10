@@ -1,0 +1,21 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+services:
+  express:
+    name: Express
+    commands:
+      start: |
+        npm start &
+        ona environment port open 3000 --admission creator_only --name Express --protocol http
+        wait
+      ready: curl --fail --silent http://localhost:3000/ > /dev/null
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
