@@ -1,0 +1,20 @@
+services:
+  app:
+    name: Express app
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Express app"
+        npm start
+      ready: curl -fsS http://localhost:3000
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
